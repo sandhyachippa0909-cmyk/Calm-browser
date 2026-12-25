@@ -9,7 +9,10 @@ jobs:
         with: {distribution: temurin, java-version: 17}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.9'}
-      - run: unzip -o CalmBrowser.zip && gradle assembleDebug
+      - run: |
+          unzip -o CalmBrowser.zip
+          sed -i 's/CookieManager.getInstance/android.webkit.CookieManager.getInstance/' app/src/main/java/com/calm/newbrowser/MainActivity.java
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: CalmBrowser-apk
